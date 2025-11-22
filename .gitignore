@@ -1,0 +1,27 @@
+# Folders that can be regenerated
+.gradle
+build/
+app/build/
+
+# Android Studio
+.idea/
+*.iml
+local.properties
+
+# Keystore files
+*.jks
+*.keystore
+
+# Google services
+google-services.json
+
+# Proguard
+proguard/
+
+# Log files
+*.log
+
+# Misc
+.DS_Store
+captures/
+app/src/main/assets/resources

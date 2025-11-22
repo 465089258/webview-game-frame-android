@@ -1,0 +1,126 @@
+package com.ggbo.fh9w.csan.services
+
+import android.content.Intent
+import android.net.Uri
+import android.util.Log
+import android.webkit.WebView
+import com.baiyue.tools.webview.assets.WebViewAssetClient
+import com.baiyue.tools.webview.bridge.JsApi
+import com.baiyue.tools.webview.bridge.WebViewJsBridge
+import com.ggbo.fh9w.csan.MainActivity
+
+class JsBridge(
+    view: WebView,
+    private val activity: MainActivity,
+    private val services: ServiceProvider,
+) : WebViewJsBridge(view, "bridge") {
+    companion object {
+        private const val TAG = "JsBridge"
+    }
+
+    private val assets: CacheSystem = CacheSystem(view, activity)
+
+    @JsApi("init")
+    private suspend fun init(params: Map<String, Any>): Boolean {
+        try {
+            assets.init(this, params)
+            services.account.init(this, params)
+            services.pay.init(this, params)
+            services.option.init(this, params)
+            services.logEvent.init(this, params)
+            services.privacyWindow.init(this, params)
+            services.hyperlink.init(this, params)
+            return true
+        } catch (e: Exception) {
+            Log.e(TAG, "init error", e)
+            throw e
+        }
+    }
+
+    @JsApi("openUrl")
+    private suspend fun openUrl(params: Map<String, Any>) {
+        val url = params["url"] as? String ?: run {
+            Log.w(TAG, "openUrl: missing 'url' parameter")
+            throw IllegalArgumentException("not url param.")
+        }
+        try {
+            activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            })
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to open URL: $url", e)
+            throw e
+        }
+    }
+
+
+    @JsApi("exit")
+    private suspend fun exit(params: Map<String, Any>) {
+        try {
+            activity.finishAffinity()
+        } catch (e: Exception) {
+            Log.e(TAG, "exit error", e)
+            throw e
+        }
+    }
+
+    @JsApi("pay")
+    private suspend fun pay(params: Map<String, Any>): Any? {
+        return try {
+            services.pay.pay(params)
+        } catch (e: Exception) {
+            Log.e(TAG, "payment failed", e)
+            throw e
+        }
+    }
+
+    @JsApi("showPrivacy")
+    private suspend fun showPrivacy(params: Map<String, Any>): Any? {
+        return try {
+            services.privacyWindow.show(params)
+        } catch (e: Exception) {
+            Log.e(TAG, "show privacy window error", e)
+            throw e
+        }
+    }
+
+    @JsApi("logEvent")
+    private suspend fun logEvent(params: Map<String, Any>) {
+        try {
+            services.logEvent.log(params)
+        } catch (e: Exception) {
+            Log.e(TAG, "log event error", e)
+            throw e
+        }
+    }
+
+    @JsApi("logout")
+    private suspend fun logout(params: Map<String, Any>): Any? {
+        return try {
+            services.account.logout(params)
+        } catch (e: Exception) {
+            Log.e(TAG, "account logout error", e)
+            throw e
+        }
+    }
+
+    @JsApi("login")
+    private suspend fun login(params: Map<String, Any>): Any? {
+        return try {
+            services.account.login(params)
+        } catch (e: Exception) {
+            Log.e(TAG, "account login error", e)
+            throw e
+        }
+    }
+
+    @JsApi("option")
+    private suspend fun option(params: Map<String, Any>): Any? {
+        return try {
+            services.option.get(params)
+        } catch (e: Exception) {
+            Log.e(TAG, "get options error", e)
+            throw e
+        }
+    }
+}

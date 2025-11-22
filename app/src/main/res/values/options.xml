@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_id" translatable="false">1000</string>
+    <string name="app_mode" translatable="false">debug</string>
+    <string name="index_host" translatable="false">https://hw01-td.tfsggame.com/google</string>
+    <string name="cdn_host" translatable="false">https://gscdn.tfsggame.com/tltd01</string>
+    <string name="channel" translatable="false">hw01</string>
+    <string name="sign" translatable="false">ab3e07e134fa41cfaa8403ea4f57ad78</string>
+</resources>
