@@ -25,3 +25,4 @@ proguard/
 .DS_Store
 captures/
 app/src/main/assets/resources
+app/release

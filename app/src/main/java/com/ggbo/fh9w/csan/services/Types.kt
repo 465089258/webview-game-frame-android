@@ -7,7 +7,7 @@ interface Service {
 }
 
 interface PayService : Service {
-    suspend fun pay(params: Map<String, Any>): Any?
+    suspend fun purchase(params: Map<String, Any>): Any?
 }
 
 interface OptionService : Service {

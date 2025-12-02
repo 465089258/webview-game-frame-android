@@ -30,7 +30,7 @@ import com.ggbo.fh9w.csan.services.PayService
 import com.ggbo.fh9w.csan.services.PrivacyView
 import com.ggbo.fh9w.csan.services.PrivacyWindowService
 import com.ggbo.fh9w.csan.services.ServiceProvider
-import com.ggbo.fh9w.csan.services.GooglePay
+import com.ggbo.fh9w.csan.services.YrePay
 import com.ggbo.fh9w.csan.ui.component.WebViewBox
 import com.ggbo.fh9w.csan.ui.theme.TFGameGoogleTheme
 import kotlinx.coroutines.CompletableDeferred
@@ -115,7 +115,7 @@ class MainActivity : ComponentActivity(), ServiceProvider, PurchasesUpdatedListe
     }
 
     override val pay: PayService by lazy {
-        GooglePay(this, this)
+        YrePay(this)
     }
     override val logEvent: LogEventService by lazy {
         Analytics(this)

@@ -4,10 +4,12 @@ import android.content.Intent
 import android.net.Uri
 import android.util.Log
 import android.webkit.WebView
-import com.baiyue.tools.webview.assets.WebViewAssetClient
 import com.baiyue.tools.webview.bridge.JsApi
 import com.baiyue.tools.webview.bridge.WebViewJsBridge
 import com.ggbo.fh9w.csan.MainActivity
+import com.yresdk.sdk.YRESDK
+import kotlin.coroutines.resume
+import kotlin.coroutines.suspendCoroutine
 
 class JsBridge(
     view: WebView,
@@ -30,6 +32,11 @@ class JsBridge(
             services.logEvent.init(this, params)
             services.privacyWindow.init(this, params)
             services.hyperlink.init(this, params)
+            val isTest = suspendCoroutine { cont ->
+                YRESDK.getInstance().init(activity) {
+                    cont.resume(it)
+                }
+            }
             return true
         } catch (e: Exception) {
             Log.e(TAG, "init error", e)
@@ -64,10 +71,10 @@ class JsBridge(
         }
     }
 
-    @JsApi("pay")
-    private suspend fun pay(params: Map<String, Any>): Any? {
+    @JsApi("purchase")
+    private suspend fun purchase(params: Map<String, Any>): Any? {
         return try {
-            services.pay.pay(params)
+            services.pay.purchase(params)
         } catch (e: Exception) {
             Log.e(TAG, "payment failed", e)
             throw e
